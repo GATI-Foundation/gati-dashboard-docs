@@ -7,111 +7,39 @@ hide:
 <div class="gati-hero" markdown="1">
 <img class="gati-hero__logo" src="assets/gati-logo-white.svg" alt="GATI">
 <p class="gati-hero__tagline">
-The data engineering behind GATI's labour-market dashboards — how a raw scrape of German job postings becomes classified, translated, dashboard-ready intelligence on skills mobility from India.
+How GATI's labour market intelligence tools are built: where each tool's data comes from, how it is classified and checked, and how it is kept up to date.
 </p>
 <span class="gati-hero__sub">Global Access to Talent from India</span>
 <div class="gati-hero__cta">
-<a class="primary" href="overview/pipeline-overview/">Explore the pipeline →</a>
-<a class="ghost" href="ba/">BA data pipeline →</a>
-<a class="ghost" href="https://draft-version-german-demand-dashboa.vercel.app/" target="_blank">Live dashboard</a>
+<a class="primary" href="ba/">Labour Demand Dashboard →</a>
+<a class="ghost" href="https://landing-page-for-all-tools.vercel.app/" target="_blank">All tools</a>
 </div>
 </div>
 
-## Two data sources
+## What this site documents
 
-The demand dashboards come in two versions, each with its own pipeline. Both end in the same dashboard schema, so one dashboard codebase reads either.
+GATI's tools answer five questions about skills mobility from India: where employers abroad are hiring, who is ready to go from Indian states, where Indian talent already works, where candidates can train at home, and which policy changes are shifting the picture. The [tools page](https://landing-page-for-all-tools.vercel.app/) links to each of them, and each tool links back here to its documentation. The pages explain the sources, the classification and checks, the files each tool reads and how a refresh is done, so that every figure can be traced and every tool can be rebuilt by someone new to it.
 
-<div class="gati-stages" markdown="1">
+## Labour Demand Dashboard
 
-<div class="gati-stage" markdown="1">
-<div class="gati-stage__num">S</div>
-### StepStone data
-A scrape of StepStone.de postings, classified to ISCO-08 with a German lexicon and an AI fallback, translated on a GPU and tagged with ISIC employer sectors. Documented in the **StepStone data** tab, starting with [The Full Pipeline](overview/pipeline-overview.md).
-<span class="env colab">Colab · Kaggle · JSX</span>
-</div>
+The main [Labour Demand Dashboard](https://beta-job-demand-version.vercel.app/) is built on public employment service data. For Germany it reads every vacancy open on the Federal Employment Agency's Jobbörse in healthcare, hospitality, construction and logistics, codes each one to an ISCO-08 occupation with the agency's own classification, and checks the result against its official vacancy, shortage and approval statistics. Further countries will be added to the same dashboard. The **Demand dashboard** tab documents the whole process, starting with [the overview](ba/index.md).
 
-<div class="gati-stage" markdown="1">
-<div class="gati-stage__num">B</div>
-### BA data
-Every posting open on the Bundesagentur für Arbeit Jobbörse in each sector, coded with BA's own occupation codes and the official KldB to ISCO-08 crosswalk, with BA's official statistics alongside. Documented in the **BA data** tab, starting with [BA Data Pipeline](ba/index.md).
-<span class="env kaggle">Python · no AI calls</span>
-</div>
+The [StepStone version](https://job-demand-dashboard.vercel.app/) is kept next to it so the two sources can be compared. It is built from a dated scrape of StepStone Germany in three stages, cleaned and classified in Colab, translated in Kaggle and given employer sectors in an in-dashboard tool. The **StepStone version** tab documents it, starting with [The Full Pipeline](overview/pipeline-overview.md). [StepStone version 2](pipeline/version-2.md) is an experimental rework of that dashboard under review.
 
-</div>
+## Other tools
 
-## What this documents
+The [Indian Global Mobility Dashboard](tools/mobility.md) shows Indians living and working in ten destination countries, as stocks and annual flows, benchmarked against all foreign nationals and drawn from national statistics offices, Eurostat and the OECD.
 
-Every GATI sector dashboard — hospitality, logistics, construction, healthcare — is built from the same repeatable pipeline. This site documents that pipeline end to end, using the **construction** corridor as the worked example, from the raw StepStone scrape all the way to the CSV that lands in the dashboard's country folder.
+The [Language & Health Infrastructure Map](tools/infrastructure-map.md) places German language institutes, exam centres, skilling centres, accredited health facilities and medical and nursing colleges across India, as raw counts from official registers.
 
-The pipeline runs in **three stages**, each in a different environment chosen for what it does best:
+The [Global Skills Mobility News Tracker](tools/news-tracker.md) rolls up GATI's daily mobility and migration briefing, with each item tagged by whether it helps or hinders India's labour mobility goals.
 
-<div class="gati-stages" markdown="1">
+The Labour Supply Dashboard, starting with Assam, is in development. Its documentation will be added when it launches.
 
-<div class="gati-stage" markdown="1">
-<div class="gati-stage__num">1</div>
-### Clean & Classify
-Raw postings are cleaned and each job is classified to a 4-digit **ISCO-08** occupation code using a deterministic German lexicon backed by an AI fallback.
-<span class="env colab">Google Colab · CPU</span>
-</div>
+## Principles shared by every tool
 
-<div class="gati-stage" markdown="1">
-<div class="gati-stage__num">2</div>
-### Translate & Reshape
-German text is machine-translated to English on a GPU, occupation codes are spot-checked, and the data is reshaped into the strict 23-column dashboard schema.
-<span class="env kaggle">Kaggle · GPU T4×2</span>
-</div>
-
-<div class="gati-stage" markdown="1">
-<div class="gati-stage__num">3</div>
-### Employer Sectors
-Employers are classified to **ISIC Rev.4** industry codes in an in-dashboard tool, producing the final CSV that the dashboard reads.
-<span class="env jsx">React / JSX Artifact</span>
-</div>
-
-</div>
-
-## The journey of one dataset
-
-<div class="gati-flow" markdown="1">
-<div class="gati-flow__step" markdown="1">
-<span class="lbl">Input</span>
-<h4>Raw scrape</h4>
-<div class="file">stepstone_construction.csv</div>
-</div>
-<div class="gati-flow__step" markdown="1">
-<span class="lbl">Stage 1 · Colab</span>
-<h4>ISCO-08 classified</h4>
-<div class="file">construction_classified.csv</div>
-</div>
-<div class="gati-flow__step" markdown="1">
-<span class="lbl">Stage 2 · Kaggle</span>
-<h4>Translated + reshaped</h4>
-<div class="file">construction_final.csv</div>
-</div>
-<div class="gati-flow__step" markdown="1">
-<span class="lbl">Stage 3 · JSX</span>
-<h4>ISIC employer sectors</h4>
-<div class="file">construction.csv</div>
-</div>
-<div class="gati-flow__step" markdown="1">
-<span class="lbl">Output</span>
-<h4>Live dashboard</h4>
-<div class="file">data/germany/construction.csv</div>
-</div>
-</div>
-
-## Design principles
-
-The whole pipeline is built around a few non-negotiable rules that keep the data trustworthy:
-
-- **Official codes only.** Every ISCO-08 and ISIC Rev.4 code is validated against the official ILO / UN reference tables. An invented or hallucinated code can never survive a run — integrity checks abort the export if one does.
-- **Classify the work, not the employer.** A salesperson in a bakery is a shop assistant, not a baker. Occupation classification reflects the actual job described in the ad.
-- **Deterministic first, AI second.** Rule-based classification handles the bulk of rows with zero API cost and full reproducibility; an AI model only sees the residual it genuinely can't resolve — and even then, constrained to the official code list.
-- **Every stage is checkpointed.** Long runs save progress so a disconnect never loses work; re-running resumes where it stopped.
-
-!!! tip "New to the project?"
-    Start with [The Full Pipeline](overview/pipeline-overview.md) for the bird's-eye view, then follow the three stage guides in order. The [Data Schema](overview/schema.md) page is the reference for what every column means.
+Every figure names its source, and figures from different sources are never mixed in one calculation. Occupations follow ISCO-08 and employer sectors follow ISIC Rev.4, validated against the official reference tables, so results compare across countries. Tools show counts as collected, with notes on gaps and estimates, rather than composite scores. Each tool says whether it is a dated snapshot or updated on a schedule, and the data notes inside each tool carry the same definitions as these pages.
 
 ---
 
-<small>GATI operates under The Convergence Foundation. This documentation describes the data engineering behind its German-corridor labour-market dashboards.</small>
+<small>GATI operates under The Convergence Foundation. This documentation describes the data engineering behind its labour market intelligence tools.</small>

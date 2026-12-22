@@ -1,6 +1,6 @@
 site_name: GATI Data Pipeline Documentation
-site_description: How GATI turns StepStone and BA Jobbörse job postings into classified, dashboard-ready labour-market intelligence.
-site_author: GATI — Global Access to Talent from India
+site_description: How GATI builds its labour market intelligence tools, from the demand dashboards to the mobility, infrastructure and news tools.
+site_author: GATI, Global Access to Talent from India
 docs_dir: docs
 
 theme:
@@ -48,8 +48,8 @@ extra_javascript:
 extra:
   social:
     - icon: material/web
-      link: https://draft-version-german-demand-dashboa.vercel.app/
-      name: Live Dashboard
+      link: https://landing-page-for-all-tools.vercel.app/
+      name: All GATI tools
   generator: false
 
 markdown_extensions:
@@ -82,7 +82,18 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - StepStone data:
+  - Demand dashboard:
+      - Overview:
+          - BA Data Pipeline: ba/index.md
+      - Pipeline:
+          - Collect Postings: ba/collection.md
+          - Classify & Standardise: ba/classification.md
+          - Full Text & Titles: ba/text-and-titles.md
+          - Official Statistics: ba/official-statistics.md
+          - Schema & Publishing: ba/publishing.md
+      - Reference:
+          - Refreshing the Data: ba/refresh.md
+  - StepStone version:
       - Overview:
           - The Full Pipeline: overview/pipeline-overview.md
           - Data Schema: overview/schema.md
@@ -94,18 +105,13 @@ nav:
       - Stage 3 · Dashboard:
           - Employer Sectors (ISIC): pipeline/stage3-jsx.md
           - Deploy to Dashboard: pipeline/stage4-deploy.md
+      - Version 2 (experimental):
+          - StepStone Version 2: pipeline/version-2.md
       - Reference:
           - Adding a New Sector: reference/new-sector.md
           - Adding a New Country: reference/new-country.md
           - Troubleshooting: reference/troubleshooting.md
-  - BA data:
-      - Overview:
-          - BA Data Pipeline: ba/index.md
-      - Pipeline:
-          - Collect Postings: ba/collection.md
-          - Classify & Standardise: ba/classification.md
-          - Full Text & Titles: ba/text-and-titles.md
-          - Official Statistics: ba/official-statistics.md
-          - Schema & Publishing: ba/publishing.md
-      - Reference:
-          - Refreshing the Data: ba/refresh.md
+  - Other tools:
+      - Indian Global Mobility Dashboard: tools/mobility.md
+      - Language & Health Infrastructure Map: tools/infrastructure-map.md
+      - Global Skills Mobility News Tracker: tools/news-tracker.md
