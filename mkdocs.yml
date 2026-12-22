@@ -95,6 +95,10 @@ nav:
           - Job Bank Data Pipeline: canada/index.md
           - Classify & Standardise: canada/classification.md
           - Schema, Publishing & Refresh: canada/publishing.md
+      - Taiwan (Taiwanjobs):
+          - Taiwanjobs Data Pipeline: taiwan/index.md
+          - Classify & Standardise: taiwan/classification.md
+          - Schema, Publishing & Refresh: taiwan/publishing.md
   - StepStone version:
       - Overview:
           - The Full Pipeline: overview/pipeline-overview.md
