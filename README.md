@@ -32,5 +32,6 @@ Push to the connected branch and Vercel builds and serves it.
 
 - `mkdocs.yml` — site config, navigation, theme
 - `docs/` — all content (Markdown)
+- `docs/ba/`: BA Jobbörse pipeline (BA data tab), including `ba_kaggle_pipeline.py`
 - `docs/stylesheets/gati.css` — GATI brand theme
 - `docs/assets/` — logos

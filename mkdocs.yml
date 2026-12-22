@@ -1,5 +1,5 @@
 site_name: GATI Data Pipeline Documentation
-site_description: How GATI turns raw StepStone job postings into classified, dashboard-ready labour-market intelligence.
+site_description: How GATI turns StepStone and BA Jobbörse job postings into classified, dashboard-ready labour-market intelligence.
 site_author: GATI — Global Access to Talent from India
 docs_dir: docs
 
@@ -82,18 +82,30 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Overview:
-      - The Full Pipeline: overview/pipeline-overview.md
-      - Data Schema: overview/schema.md
-      - Tools & Accounts: overview/tools.md
-  - Stage 1 · Colab:
-      - Clean & Classify (ISCO-08): pipeline/stage1-colab.md
-  - Stage 2 · Kaggle:
-      - Translate & Reshape: pipeline/stage2-kaggle.md
-  - Stage 3 · Dashboard:
-      - Employer Sectors (ISIC): pipeline/stage3-jsx.md
-      - Deploy to Dashboard: pipeline/stage4-deploy.md
-  - Reference:
-      - Adding a New Sector: reference/new-sector.md
-      - Adding a New Country: reference/new-country.md
-      - Troubleshooting: reference/troubleshooting.md
+  - StepStone data:
+      - Overview:
+          - The Full Pipeline: overview/pipeline-overview.md
+          - Data Schema: overview/schema.md
+          - Tools & Accounts: overview/tools.md
+      - Stage 1 · Colab:
+          - Clean & Classify (ISCO-08): pipeline/stage1-colab.md
+      - Stage 2 · Kaggle:
+          - Translate & Reshape: pipeline/stage2-kaggle.md
+      - Stage 3 · Dashboard:
+          - Employer Sectors (ISIC): pipeline/stage3-jsx.md
+          - Deploy to Dashboard: pipeline/stage4-deploy.md
+      - Reference:
+          - Adding a New Sector: reference/new-sector.md
+          - Adding a New Country: reference/new-country.md
+          - Troubleshooting: reference/troubleshooting.md
+  - BA data:
+      - Overview:
+          - BA Data Pipeline: ba/index.md
+      - Pipeline:
+          - Collect Postings: ba/collection.md
+          - Classify & Standardise: ba/classification.md
+          - Full Text & Titles: ba/text-and-titles.md
+          - Official Statistics: ba/official-statistics.md
+          - Schema & Publishing: ba/publishing.md
+      - Reference:
+          - Refreshing the Data: ba/refresh.md
