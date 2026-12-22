@@ -12,8 +12,31 @@ The data engineering behind GATI's labour-market dashboards — how a raw scrape
 <span class="gati-hero__sub">Global Access to Talent from India</span>
 <div class="gati-hero__cta">
 <a class="primary" href="overview/pipeline-overview/">Explore the pipeline →</a>
+<a class="ghost" href="ba/">BA data pipeline →</a>
 <a class="ghost" href="https://draft-version-german-demand-dashboa.vercel.app/" target="_blank">Live dashboard</a>
 </div>
+</div>
+
+## Two data sources
+
+The demand dashboards come in two versions, each with its own pipeline. Both end in the same dashboard schema, so one dashboard codebase reads either.
+
+<div class="gati-stages" markdown="1">
+
+<div class="gati-stage" markdown="1">
+<div class="gati-stage__num">S</div>
+### StepStone data
+A scrape of StepStone.de postings, classified to ISCO-08 with a German lexicon and an AI fallback, translated on a GPU and tagged with ISIC employer sectors. Documented in the **StepStone data** tab, starting with [The Full Pipeline](overview/pipeline-overview.md).
+<span class="env colab">Colab · Kaggle · JSX</span>
+</div>
+
+<div class="gati-stage" markdown="1">
+<div class="gati-stage__num">B</div>
+### BA data
+Every posting open on the Bundesagentur für Arbeit Jobbörse in each sector, coded with BA's own occupation codes and the official KldB to ISCO-08 crosswalk, with BA's official statistics alongside. Documented in the **BA data** tab, starting with [BA Data Pipeline](ba/index.md).
+<span class="env kaggle">Python · no AI calls</span>
+</div>
+
 </div>
 
 ## What this documents
