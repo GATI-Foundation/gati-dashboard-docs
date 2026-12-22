@@ -100,4 +100,8 @@ Employer_Category + ISIC codes + confidence. Ready to deploy.
 </div>
 </div>
 
+## Design principles
+
+Every ISCO-08 and ISIC Rev.4 code is checked against the official ILO and UN reference tables, and the export stops if an invented code survives a run. Occupation codes describe the job in the ad, not the employer: a salesperson in a bakery is a shop assistant, not a baker. Rules classify most rows at no cost and with the same result on every run, and an AI model sees only the remainder the rules cannot resolve, limited to the official code list. Long runs save checkpoints, so a disconnect loses no work and a rerun resumes where it stopped.
+
 Continue to **[Stage 1 · Clean & Classify](../pipeline/stage1-colab.md)** to see the code.

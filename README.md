@@ -1,7 +1,10 @@
 # GATI Data Pipeline Documentation
 
-MkDocs Material documentation for the GATI labour-market data pipeline —
-how raw StepStone job postings become classified, dashboard-ready data.
+MkDocs Material documentation for GATI's labour market intelligence tools:
+the Labour Demand Dashboard (BA main version, StepStone version and the
+experimental StepStone version 2), the Indian Global Mobility Dashboard, the
+Language & Health Infrastructure Map and the Global Skills Mobility News Tracker.
+Each tool on the tools landing page links to its page here.
 
 ## Local preview
 
@@ -32,6 +35,7 @@ Push to the connected branch and Vercel builds and serves it.
 
 - `mkdocs.yml` — site config, navigation, theme
 - `docs/` — all content (Markdown)
-- `docs/ba/`: BA Jobbörse pipeline (BA data tab), including `ba_kaggle_pipeline.py`
+- `docs/ba/`: main demand dashboard, BA Jobbörse pipeline (Demand dashboard tab), including `ba_kaggle_pipeline.py`
+- `docs/tools/`: the other tools (Other tools tab)
 - `docs/stylesheets/gati.css` — GATI brand theme
 - `docs/assets/` — logos
