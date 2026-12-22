@@ -2,7 +2,7 @@
 
 <span class="env kaggle">Python · Kaggle or any machine with internet</span>
 
-The main Labour Demand Dashboard reads job postings from the **Bundesagentur für Arbeit (BA) Jobbörse**, Germany's public job board. This section documents how those postings are collected, classified, standardised to the same schema as the StepStone files, and published to the dashboard at [beta-job-demand-version.vercel.app](https://beta-job-demand-version.vercel.app/). Germany is the first country. Canada follows the same structure and is documented under [Canada (Job Bank)](../canada/index.md). The StepStone version, kept for comparison, is documented in the StepStone version tab.
+The main Labour Demand Dashboard reads job postings from the **Bundesagentur für Arbeit (BA) Jobbörse**, Germany's public job board. This section documents how those postings are collected, classified, standardised to the same schema as the StepStone files, and published to the dashboard at [beta-job-demand-version.vercel.app](https://beta-job-demand-version.vercel.app/). Germany is the first country. Canada and Taiwan follow the same structure and are documented under [Canada (Job Bank)](../canada/index.md) and [Taiwan (Taiwanjobs)](../taiwan/index.md). The StepStone version, kept for comparison, is documented in the StepStone version tab.
 
 The whole process is one Python script, [`ba_kaggle_pipeline.py`](ba_kaggle_pipeline.py) (download it here, it also runs as a Kaggle notebook), plus a few build scripts in the dashboard repo. It needs no API keys and no AI calls: every classification step is a rule or an official BA lookup table, so a rerun on the same day gives the same result.
 
