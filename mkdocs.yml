@@ -83,16 +83,18 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Demand dashboard:
-      - Overview:
+      - Germany (BA):
           - BA Data Pipeline: ba/index.md
-      - Pipeline:
           - Collect Postings: ba/collection.md
           - Classify & Standardise: ba/classification.md
           - Full Text & Titles: ba/text-and-titles.md
           - Official Statistics: ba/official-statistics.md
           - Schema & Publishing: ba/publishing.md
-      - Reference:
           - Refreshing the Data: ba/refresh.md
+      - Canada (Job Bank):
+          - Job Bank Data Pipeline: canada/index.md
+          - Classify & Standardise: canada/classification.md
+          - Schema, Publishing & Refresh: canada/publishing.md
   - StepStone version:
       - Overview:
           - The Full Pipeline: overview/pipeline-overview.md
